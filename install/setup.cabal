@@ -1,0 +1,37 @@
+# OmniGuard 安装脚本
+
+## 安装配置
+```yaml
+# 安装路径
+install_dir: "C:\Program Files\OmniGuard"
+
+# 服务名称
+service_name: "OmniGuardService"
+display_name: "OmniGuard Security Service"
+description: "企业级安全防御引擎核心服务"
+
+# 注册表设置
+registry:
+  path: "HKLM\Software\Microsoft\Windows\CurrentVersion\Run"
+  key: "OmniGuardWatchdog"
+  value: "C:\Program Files\OmniGuard\watchdog.exe -auto"
+
+# 文件权限
+permissions:
+  admin_required: true
+  user_executable: true
+  file_protection: high
+```
+
+## 安装步骤
+1. 创建安装目录
+2. 复制核心文件
+3. 注册系统服务
+4. 设置注册表启动项
+5. 验证安装状态
+
+## 卸载步骤
+1. 停止服务
+2. 移除注册表项
+3. 卸载系统服务
+4. 删除安装目录

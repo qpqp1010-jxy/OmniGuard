@@ -1,0 +1,37 @@
+; OmniGuard ???
+; ???????????
+.NETDriver_NAME = OmniGuard
+.NETDriver_VERSION = 1.0.0
+.NetworkSupport = Yes
+.IntelSupport = Yes
+.AMDSupport = Yes
+.WindowsSupport = Yes
+
+[Version]
+Signature = "FQ-QWXVTZVLQCFT\\OmniGuard"
+Class = {GUID}
+ClassGUID = {88BAE032-5A81-49f0-8E21-34C0E17E31C2}
+DriverVer = 12/12/2026,1.0.0.0
+CatalogFile = omni_guard.cat
+
+[Manufacturer]
+OmniGuard = "OmniGuard Industries"
+
+[OmniGuard.NT]
+%OmniGuard.DeviceDesc% = OmniGuard_Device, ROOT\OMNIGUARD\0001
+
+[OmniGuard_Device.NT]
+CopyFiles = OmniGuard.CopyFiles
+
+[OmniGuard.CopyFiles]
+omni_guard.sys
+
+[SourceDisksFiles]
+omni_guard.sys = 1
+
+[SourceDisksNames]
+1 = %DiskId1%, disk1
+
+[Strings]
+DiskId1 = "OmniGuard Installation Disk"
+OmniGuard.DeviceDesc = "OmniGuard Security Driver"

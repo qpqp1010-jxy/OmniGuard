@@ -1,0 +1,47 @@
+# OmniGuard 消息协议定义
+
+## messages.yaml
+```yaml
+# 消息协议定义
+communication:
+  protocol: "named_pipe"
+  timeout: 5000  # 毫秒
+  max_retries: 3
+  
+  # 消息类型定义
+  message_types:
+    - "command"
+    - "data"
+    - "status"
+    - "alert"
+    - "heartbeat"
+    - "error"
+    
+  # 优先级定义
+  priorities:
+    - "critical"
+    - "high"
+    - "normal"
+    - "low"
+
+  # 数据格式
+  format:
+    type: "json"
+    compression: "gzip"
+    encoding: "utf-8"
+    
+  # 认证
+  authentication:
+    enabled: "true"
+    tokens: "required"
+    encryption: "AES-256"
+
+# 管道命名
+pipes:
+  communication: "OmniGuard\\Communication"
+  scan: "OmniGuard\\Scan"
+  monitor: "OmniGuard\\Monitor"
+  watchdog: "OmniGuard\\Watchdog"
+  sandbox: "OmniGuard\\Sandbox"
+  ai: "OmniGuard\\AI"
+```

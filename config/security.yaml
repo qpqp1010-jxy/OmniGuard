@@ -1,0 +1,42 @@
+# OmniGuard 安全配置
+
+## security.yaml
+```yaml
+# 安全防护配置
+firewall:
+  enabled: "true"
+  mode: "strict"
+
+scanner:
+  real_time_protection: "true"
+  heuristic_analysis: "true"
+  signature_database: "./db/signatures.dat"
+
+monitor:
+  process_monitoring: "true"
+  file_monitoring: "true"
+  network_monitoring: "true"
+
+communication:
+  encryption: "necessary"
+  authentication: "required"
+  access_control: "strict"
+```
+
+## 加密配置
+encryption:
+  algorithm: "AES-256-GCM"
+  key_rotation: "30days"
+  storage: "secure"
+  
+## 日志配置
+logs:
+  security_events: "enabled"
+  audit_trail: "enabled"
+  retention: "90days"
+  
+## 更新配置
+updates:
+  automatic: "true"
+  verify: "required"
+  signature: "S/MIME"

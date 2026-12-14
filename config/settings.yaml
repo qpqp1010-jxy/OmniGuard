@@ -1,0 +1,77 @@
+# OmniGuard 配置文件
+
+## global.yaml
+```yaml
+# 全局配置
+app_name: "OmniGuard"
+version: "1.0.0"
+platform: "windows-x64"
+environment: "production"
+
+# 安全设置
+security:
+  encryption_enabled: "true"
+  data_protection: "strict"
+  logging_level: "info"
+
+# 系统设置
+system:
+  auto_start: "true"
+  service_mode: "true"
+  watchdog_interval: 5000  # 毫秒
+
+# 网络设置
+network:
+  proxy_enabled: "false"
+  timeout: 30  # 秒
+
+# 日志设置
+logs:
+  directory: "./logs"
+  rotate: "true"
+  max_size: "100MB"
+  retention: "30days"
+```
+
+## security.yaml
+```yaml
+# 安全防护配置
+firewall:
+  enabled: "true"
+  mode: "strict"
+
+scanner:
+  real_time_protection: "true"
+  heuristic_analysis: "true"
+  signature_database: "./db/signatures.dat"
+
+monitor:
+  process_monitoring: "true"
+  file_monitoring: "true"
+  network_monitoring: "true"
+```
+
+## messages.yaml
+```yaml
+# 消息协议定义
+communication:
+  protocol: "named_pipe"
+  timeout: 5000  # 毫秒
+  max_retries: 3
+  
+  # 消息类型定义
+  message_types:
+    - "command"
+    - "data"
+    - "status"
+    - "alert"
+    - "heartbeat"
+    - "error"
+    
+  # 优先级定义
+  priorities:
+    - "critical"
+    - "high"
+    - "normal"
+    - "low"
+```

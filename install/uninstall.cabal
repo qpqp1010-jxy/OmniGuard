@@ -1,0 +1,33 @@
+# OmniGuard 卸载脚本
+
+## 卸载配置
+```yaml
+# 卸载操作
+action: "uninstall"
+
+# 目标路径
+install_dir: "C:\Program Files\OmniGuard"
+
+# 服务操作
+service:
+  name: "OmniGuardService"
+  action: "stop_and_remove"
+
+# 注册表操作
+registry:
+  path: "HKLM\Software\Microsoft\Windows\CurrentVersion\Run"
+  key: "OmniGuardWatchdog"
+  action: "delete"
+
+# 文件操作
+files:
+  delete: true
+  backup_log: true
+```
+
+## 卸载步骤
+1. 停止所有服务
+2. 移除注册表项
+3. 卸载系统服务
+4. 删除安装目录
+5. 备份日志文件
